@@ -1,6 +1,6 @@
 ---
 description: Пошук на GitHub даних і коду для рукопису S1 (тривоги, відключення, DiD, ШІ-агенти)
-argument-hint: "[--doc рукопис.docx] [--gaps] [-t тема ...] [-q \"запит\"] [-n N] [--code] [--list]"
+argument-hint: "[--doc рукопис.docx] [--gaps] [--firms] [-t тема ...] [-q \"запит\"] [-n N] [--code] [--list]"
 allowed-tools: Bash(python3 tools/sbe_github_search.py:*)
 ---
 

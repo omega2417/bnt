@@ -16,6 +16,8 @@ and Power Outages».
     python3 tools/sbe_github_search.py -g t4-kwh t5-cost --since 2024-01-01
     python3 tools/sbe_github_search.py --doc рукопис.docx    # прогалини з рукопису + пошук
     python3 tools/sbe_github_search.py --doc рукопис.docx --report-only
+    python3 tools/sbe_github_search.py --firms         # підприємства з відкритими даними
+    python3 tools/sbe_github_search.py -f ua-registry ua-finance -n 10
 
 Доступ до GitHub: спершу `gh api` (якщо gh встановлено), інакше REST API
 напряму; токен береться з GITHUB_TOKEN / GH_TOKEN (без токена ліміт нижчий,
@@ -176,6 +178,55 @@ GAPS = {
 # Table 6 (стійкість ΔK) окремих джерел не має: вона рахується з тих самих
 # журналів фірм, що й Table 5.
 
+# Підприємства з відкритими даними: де взяти фірми для вибірки і приклади журналів операцій.
+# Формат як у GAPS. Реєстри допомагають відібрати й запросити фірми; іноземні журнали
+# замовлень годяться лише для перевірки розрахункових скриптів, не для Table 5.
+FIRMS = {
+    "ua-registry": (
+        "Україна · реєстр підприємств (ЄДР, ФОП)",
+        "перелік фірм за регіоном і КВЕД для відбору та запрошення",
+        ["ukraine company registry open data",
+         "edr data.gov.ua",
+         "єдр",
+         "opendatabot"],
+        ["єдр", "edr", "registry", "реєстр", "opendatabot", "data.gov.ua", "company", "companies"],
+    ),
+    "ua-finance": (
+        "Україна · фінансова звітність і розмір підприємств",
+        "дохід, чисельність, активи — критерій мікро/мале підприємство",
+        ["ukraine companies financial statements open data",
+         "фінансова звітність підприємств",
+         "ukrstat"],
+        ["фінанс", "звітн", "ukrstat", "держстат", "дпс", "ukrainian companies", "ukraine"],
+    ),
+    "ua-procurement": (
+        "Україна · закупівлі Prozorro (договори, строки, суми)",
+        "фірми-постачальники з історією замовлень і строків виконання",
+        ["prozorro data analysis",
+         "prozorro api tenders contracts",
+         "prozorro dataset"],
+        ["prozorro", "tender", "procurement", "закупівл", "contract"],
+    ),
+    "orders": (
+        "Реальні журнали замовлень фірм (не Україна)",
+        "дати, строки й виконання замовлень — для перевірки скриптів частки вчасних операцій",
+        ["olist brazilian e-commerce dataset",
+         "online retail dataset uci transactions",
+         "restaurant orders dataset real",
+         "bakery sales dataset transactions"],
+        ["olist", "order", "retail", "transaction", "sales", "e-commerce", "ecommerce"],
+    ),
+    "operations": (
+        "Операційні журнали: табелі, звернення клієнтів, енергія",
+        "табелі змін, час обробки звернень, споживання енергії підприємством",
+        ["employee timesheet shift dataset",
+         "customer support tickets dataset",
+         "enterprise electricity consumption dataset",
+         "manufacturing production log dataset downtime"],
+        ["timesheet", "shift", "ticket", "support", "consumption", "electricity", "production", "downtime"],
+    ),
+}
+
 API = "https://api.github.com"
 
 
@@ -302,9 +353,9 @@ def qualify(query, since=None, min_stars=0, readme=False):
     return query
 
 
-def run_gap(code, kind, limit, pause, opts):
+def run_gap(code, kind, limit, pause, opts, catalog=None):
     """Шукає дані під одну прогалину; лишає лише релевантні репозиторії."""
-    where, need, queries, keywords = GAPS[code]
+    where, need, queries, keywords = (catalog or GAPS)[code]
     print(f"\n## {where} · `{code}`\n\nПотрібно: {need}.\n")
     seen, merged, notes = set(), [], []
     for q in queries:
@@ -424,6 +475,8 @@ def main():
     ap.add_argument("--list", action="store_true", help="показати теми й запити та вийти")
     ap.add_argument("-g", "--gaps", nargs="*", choices=sorted(GAPS), metavar="КОД",
                     help="шукати дані під незаповнені таблиці (без кодів — усі прогалини)")
+    ap.add_argument("-f", "--firms", nargs="*", choices=sorted(FIRMS), metavar="КОД",
+                    help="шукати підприємства з відкритими даними (без кодів — усі групи)")
     ap.add_argument("--since", metavar="РРРР-ММ-ДД", help="лише репозиторії, оновлені з цієї дати")
     ap.add_argument("--min-stars", type=int, default=0, help="мінімум зірок")
     ap.add_argument("--readme", action="store_true", help="шукати також у README")
@@ -441,6 +494,9 @@ def main():
         print("\n| Прогалина | Таблиця | Потрібні дані | Запити |\n|---|---|---|---|")
         for k, (where, need, qs, _) in GAPS.items():
             print(f"| `{k}` | {where} | {need} | {'; '.join(qs)} |")
+        print("\n| Підприємства | Джерело | Потрібні дані | Запити |\n|---|---|---|---|")
+        for k, (where, need, qs, _) in FIRMS.items():
+            print(f"| `{k}` | {where} | {need} | {'; '.join(qs)} |")
         return 0
 
     kind = "code" if a.code else "repositories"
@@ -455,6 +511,20 @@ def main():
         if a.report_only or not codes:
             return 0
         a.gaps = codes
+    if a.firms is not None:
+        summary = []
+        for k in a.firms or FIRMS:
+            n = run_gap(k, kind, a.limit, a.pause, opts, FIRMS)
+            summary.append((k, FIRMS[k][0], n))
+            found += n
+        print("\n## Підсумок: підприємства з відкритими даними\n\n"
+              "| Код | Джерело | Кандидатів |\n|---|---|--:|")
+        for k, where, n in summary:
+            print(f"| `{k}` | {where} | {n} |")
+        print("\nРеєстри й звітність допомагають відібрати та запросити фірми, але не містять "
+              "даних по змінах і операціях. Іноземні журнали замовлень годяться для перевірки "
+              "скриптів, а не для Table 5: це не фірми вибірки й не режими U/A/G.")
+        return 0 if found else 1
     if a.gaps is not None:
         summary = []
         for k in a.gaps or GAPS:
