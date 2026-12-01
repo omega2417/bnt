@@ -1,0 +1,7 @@
+operator,parameter,largest_admissible_value
+Salagean D^k,k,1.44247
+Al-Oboudi delta=0.5,k,2.63252
+Al-Oboudi delta=1,k,1.44247
+Al-Oboudi delta=2,k,0.974452
+Al-Oboudi k=1,delta,1.88743
+Owa-Srivastava,lambda,1.2766

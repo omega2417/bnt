@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying article."
+title: "MATLAB code for: Second Hankel Determinant and Fekete-Szego Problem for Analytic Functions Associated with a Fractional Power of a Beta-Type Integral Operator"
+type: software
+version: "1.0.0"
+date-released: "2026-12-01"
+license: MIT
+authors:
+  - family-names: Salman
+    given-names: Fatima Obaid
+    affiliation: "Department of Mechanical Engineering Techniques of Power, Technical Engineering College, Al-Furat Al-Awsat Technical University, Najaf 54003, Iraq"
+keywords:
+  - analytic functions
+  - fractional integral operator
+  - second Hankel determinant
+  - Fekete-Szego problem
+  - Zalcman functional
+  - Toeplitz determinant
