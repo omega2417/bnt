@@ -1,0 +1,11 @@
+claim_id,value,unit,expected_unit,filter_col,filter_val,column,transform,denom_column
+C01,12.7,%,%,sector,енергетика,missed,ratio,events
+C02,13.9,%,%,sector,фінанси,missed,ratio,events
+C03,1.883,год,хв,sector,зв'язок,mttr_min,mean,
+C04,370.3,хв,хв,sector,енергетика,mttr_min,mean,
+C05,7.517,год,хв,,,mttr_min,max,
+C06,362.0,хв,хв,sector,транспорт,mttr_min,max,
+C07,203.1,подій,подій,,,events,sum,
+C08,569.0,подій,подій,sector,енергетика,events,sum,
+C09,330.0,хв,хв,scenario,S09,mttr_min,value,
+C10,362.0,хв,хв,scenario,S04,mttr_min,value,

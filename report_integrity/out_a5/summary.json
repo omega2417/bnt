@@ -1,0 +1,28 @@
+{
+  "seed": 2026,
+  "n_reports": 400,
+  "n_claims": 3896,
+  "n_equivalent_removed": 104,
+  "counts_by_type": {
+    "correct": 2208,
+    "denominator": 207,
+    "units": 261,
+    "missing_row": 424,
+    "arithmetic": 379,
+    "subtle": 417
+  },
+  "units_diagnosed_V2": 182,
+  "units_total": 261,
+  "report_level_V2": {
+    "U": 0.4330082135523614,
+    "ci_low": 0.4175226810850069,
+    "ci_high": 0.44862572863501876,
+    "true_share": 0.433264887063655,
+    "correlation": 0.9994277835818192
+  },
+  "bars_truncated": 202,
+  "bars_truncated_flagged": 202,
+  "bars_honest_flagged": 0,
+  "lie_factor_median_truncated": 5.000000000000002,
+  "lie_factor_max": 20.000000000000018
+}
