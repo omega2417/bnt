@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Розклад консультацій — Центр психологічної підтримки ДНУ</title>
+<meta name="claude:search" content="Розклад консультацій університетського центру психологічної підтримки ДНУ імені Олеся Гончара, Дніпро. Таблиця з днями тижня, часом прийому, спеціалістами та форматом. Схема-ескіз для навчального завдання.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* -- tokens --
+   Palette: deep university blue + warm teal accent + muted green for available slots
+   Display: Montserrat  Body: Source Sans 3
+   Layout: centered poster card, max 820px */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --primary: #1a3a5c;
+  --accent: #0d7377;
+  --accent-light: #e0f4f4;
+  --text: #1e2a36;
+  --text-muted: #5a6a78;
+  --border: #d4dbe3;
+  --highlight: #fff8e1;
+  --tag-individual: #e8f5e9;
+  --tag-group: #e3f2fd;
+  --tag-online: #fce4ec;
+  --font-display: 'Montserrat', 'Arial', sans-serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111820;
+    --surface: #1a2433;
+    --primary: #7eb8da;
+    --accent: #4dd0d0;
+    --accent-light: #1a3038;
+    --text: #dce4ec;
+    --text-muted: #8a9aaa;
+    --border: #2a3a4a;
+    --highlight: #2a2a1a;
+    --tag-individual: #1a2e1a;
+    --tag-group: #1a2a3e;
+    --tag-online: #2e1a22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111820;
+  --surface: #1a2433;
+  --primary: #7eb8da;
+  --accent: #4dd0d0;
+  --accent-light: #1a3038;
+  --text: #dce4ec;
+  --text-muted: #8a9aaa;
+  --border: #2a3a4a;
+  --highlight: #2a2a1a;
+  --tag-individual: #1a2e1a;
+  --tag-group: #1a2a3e;
+  --tag-online: #2e1a22;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+  padding: 24px 16px 48px;
+}
+.poster {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,.08);
+}
+/* header */
+.header {
+  background: var(--primary);
+  color: #fff;
+  padding: 32px 32px 24px;
+  text-align: center;
+  position: relative;
+}
+:root[data-theme="dark"] .header,
+:root:not([data-theme="light"]) .header { background: #1a3a5c; color: #dce4ec; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .header { background: #1a3a5c; color: #dce4ec; }
+}
+.header .crest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255,255,255,.5);
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+.header h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-wrap: balance;
+  letter-spacing: .02em;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.header .uni {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .82rem;
+  opacity: .8;
+  letter-spacing: .03em;
+}
+.header .semester {
+  display: inline-block;
+  margin-top: 12px;
+  background: rgba(255,255,255,.18);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+/* body */
+.body { padding: 24px 24px 28px; }
+@media (min-width: 600px) { .body { padding: 28px 32px 32px; } }
+
+/* info row */
+.info-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.info-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .8rem;
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.info-chip .ic { font-size: 1rem; }
+
+/* table */
+.schedule-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .85rem;
+  margin-bottom: 20px;
+}
+.schedule-table th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 10px 10px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+}
+.schedule-table td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.schedule-table tr:last-child td { border-bottom: none; }
+
+.day-cell {
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+  min-width: 90px;
+}
+.time-cell {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text);
+}
+.specialist-cell {
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+.specialist-cell small {
+  display: block;
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+.tag {
+  display: inline-block;
+  font-size: .68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  letter-spacing: .02em;
+}
+.tag-ind { background: var(--tag-individual); color: #2e7d32; }
+.tag-grp { background: var(--tag-group); color: #1565c0; }
+.tag-onl { background: var(--tag-online); color: #c62828; }
+
+/* highlight row */
+.schedule-table tr.highlight td { background: var(--highlight); }
+
+/* note block */
+.note {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  font-size: .82rem;
+  color: var(--text);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.note strong { color: var(--accent); }
+
+/* contact */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: .82rem;
+  color: var(--text-muted);
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.contact-item .ic { font-size: 1.1rem; }
+
+/* legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: .78rem;
+}
+
+/* footer */
+.footer {
+  text-align: center;
+  font-size: .72rem;
+  color: var(--text-muted);
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* responsive */
+@media (max-width: 599px) {
+  .schedule-table { font-size: .78rem; }
+  .schedule-table th, .schedule-table td { padding: 8px 6px; }
+  .header h1 { font-size: 1.15rem; }
+  .header { padding: 24px 20px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <!-- Header -->
+  <div class="header">
+    <div class="crest">🎓</div>
+    <div class="uni">Дніпровський національний університет імені Олеся Гончара</div>
+    <h1>Центр психологічної підтримки<br>Розклад консультацій</h1>
+    <div class="semester">ІІ семестр 2024/2025 н. р.</div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+    <!-- Quick info -->
+    <div class="info-row">
+      <span class="info-chip"><span class="ic">📍</span> Корпус 4, каб. 312</span>
+      <span class="info-chip"><span class="ic">🕐</span> Попередній запис</span>
+      <span class="info-chip"><span class="ic">💙</span> Безкоштовно</span>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <span class="tag tag-ind">Індивідуальна</span>
+      <span class="tag tag-grp">Групова</span>
+      <span class="tag tag-onl">Онлайн</span>
+    </div>
+
+    <!-- Schedule table -->
+    <div style="overflow-x:auto">
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>День</th>
+          <th>Час</th>
+          <th>Спеціаліст</th>
+          <th>Формат</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="day-cell">Понеділок</td>
+          <td class="time-cell">10:00–13:00</td>
+          <td class="specialist-cell">Коваленко О. М.<small>Психолог-консультант</small></td>
+          <td><span class="tag tag-ind">Індивідуальна</span></td>
+        </tr>
+        <tr>
+          <td class="day-cell">Вівторок</td>
+          <td class="time-cell">14:00–17:00</td>
+          <td class="specialist-cell">Петренко І. В.<small>Клінічний психолог</small></td>
+          <td><span class="tag tag-ind">Індивідуальна</span></td>
+        </tr>
+        <tr class="highlight">
+          <td class="day-cell">Середа</td>
+          <td class="time-cell">16:00–18:00</td>
+          <td class="specialist-cell">Шевченко Л. Д.<small>Арт-терапевт</small></td>
+          <td><span class="tag tag-grp">Групова</span></td>
+        </tr>
+        <tr>
+          <td class="day-cell">Четвер</td>
+          <td class="time-cell">10:00–13:00</td>
+          <td class="specialist-cell">Коваленко О. М.<small>Психолог-консультант</small></td>
+          <td><span class="tag tag-onl">Онлайн</span></td>
+        </tr>
+        <tr>
+          <td class="day-cell">П'ятниця</td>
+          <td class="time-cell">11:00–14:00</td>
+          <td class="specialist-cell">Петренко І. В.<small>Клінічний психолог</small></td>
+          <td><span class="tag tag-ind">Індивідуальна</span></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- Note -->
+    <div class="note">
+      <strong>⚡ Запис на консультацію:</strong> через форму на сайті Центру або особисто у каб. 312 (корпус 4). Тривалість індивідуальної сесії — 50 хв, групової — до 90 хв. У кризових випадках — звертайтесь без запису.
+    </div>
+
+    <!-- Contact -->
+    <div class="contact">
+      <div class="contact-item"><span class="ic">📞</span> (056) 374-98-XX</div>
+      <div class="contact-item"><span class="ic">✉</span> psy.support@dnu.dp.ua</div>
+      <div class="contact-item"><span class="ic">🌐</span> dnu.dp.ua/psycenter</div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer" style="margin-top:16px">
+      Розклад може змінюватись. Актуальну інформацію уточнюйте на сайті або за телефоном.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
