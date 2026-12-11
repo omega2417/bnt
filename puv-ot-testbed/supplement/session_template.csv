@@ -1,0 +1,1 @@
+phase,session_id,manifest_hash,generator_version,history_hash,truth_hash,annotation_hash,checkpoint_hash,seed,arm,execution_order,policy_version,source_overlap_count,prebranch_mismatches,paired_preinterruption_mismatches,block_status,reason

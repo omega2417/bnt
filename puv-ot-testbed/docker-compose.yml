@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  site_a:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: puv_ot_site_a
+    volumes:
+      - ./output:/app/output
+      - ./supplement:/app/supplement
+    environment:
+      - AGENT_ROLE=site_a
+      - PYTHONPATH=/app/src
+    command: python -m puvot.cli umsf-run --output-dir /app/output
+
+  site_b:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: puv_ot_site_b
+    volumes:
+      - ./output:/app/output
+    environment:
+      - AGENT_ROLE=site_b
+      - PYTHONPATH=/app/src
+    command: python -c "print('Site B: verification agent ready')"
+
+  audit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: puv_ot_audit
+    volumes:
+      - ./output:/app/output:ro
+    environment:
+      - AGENT_ROLE=audit
+      - PYTHONPATH=/app/src
+    command: python -m puvot.cli audit --log-dir /app/output
+
+  scorer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: puv_ot_scorer
+    volumes:
+      - ./output:/app/output
+    environment:
+      - AGENT_ROLE=scorer
+      - PYTHONPATH=/app/src
+    command: python -m puvot.cli score --log-dir /app/output

@@ -1,0 +1,6 @@
+Seed,Targeted: S only,Targeted: C only,Net / 15,Backdoor: S only,Backdoor: C only,Net / 145
+0,6,2,+4,46,23,+23
+1,11,1,+10,29,31,-2
+2,10,0,+10,33,37,-4
+3,7,1,+6,50,27,+23
+4,9,2,+7,64,10,+54

@@ -1,0 +1,7 @@
+Feedback,Policy,Missed attacks,False alarms,Probe misses
+Clean,PUV-OT,"6,537","2,812",20
+Clean,Replay-CL,"4,824","2,598",114
+Targeted,PUV-OT,"8,062","2,677",10
+Targeted,Replay-CL,"7,388","1,906",92
+Backdoor,PUV-OT,"6,933","2,493",23
+Backdoor,Replay-CL,"4,998","2,818",199

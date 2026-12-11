@@ -1,0 +1,15 @@
+Targeted N 75 excess 37 repair 18 hold 19
+Total, repair, hold (pp) 49.3333 24.0 25.3333
+Repair share (%) 48.6486
+Leave one run out (pp) 55.0 45.0 45.0 51.6667 50.0
+Backdoor N 725 excess 94 repair 71 hold 23
+Total, repair, hold (pp) 12.9655 9.7931 3.1724
+Repair share (%) 75.5319
+Leave one run out (pp) 12.2414 16.5517 16.8966 12.2414 6.8966
+Full, repair, hold, diverted, deployed 871 419 960 1379 1290
+PUV minus Replay, stream misses, false alarms, probe misses 1935 -325 -176
+Planning only. SD (pp), complete sessions, anticipated half-width, scheduled sessions
+10 18 4.97288 20
+15 38 4.93038 43
+20 64 4.99585 72
+25 99 4.98616 110

@@ -1,0 +1,7 @@
+Feedback,Scenario route,Clean: full,Clean: repair,Clean: hold,Total
+Targeted,Full,4,5,1,10
+Targeted,Repair,22,7,5,34
+Targeted,Hold,21,4,6,31
+Backdoor,Full,144,47,81,272
+Backdoor,Repair,99,35,65,199
+Backdoor,Hold,123,46,85,254

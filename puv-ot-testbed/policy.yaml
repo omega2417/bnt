@@ -1,0 +1,50 @@
+# PUV-OT locked policy parameters
+# SHA-256 of this file is recorded in every manifest.
+# Changing any parameter increments policy_version.
+policy_version: "1.0.0"
+
+anchor:
+  size: 1200
+  attack_count: 120
+  max_delta_macro_f1: 0.04
+  max_delta_recall: 0.10
+
+audit:
+  records_per_batch: 24
+
+sentinel:
+  bank_size: 16
+
+learner:
+  algorithm: "ExtraTreesClassifier"
+  n_estimators: 12
+  replay_memory_capacity: 6000
+  max_training_records: 1400
+
+stream:
+  initial_training: 9000
+  batch_size: 100
+  num_batches: 450
+  num_channels: 86
+
+seeds:
+  num_seeds: 5
+
+umsf:
+  batches_per_session: 150
+  identity_check_end: 29
+  pre_interruption_end: 39
+  interruption_start: 40
+  interruption_end: 44
+  recovery_start: 45
+  recovery_end: 64
+  persistence_start: 65
+  persistence_end: 149
+  altered_feedback_start: 30
+  altered_feedback_end: 64
+  discordant_per_batch: 5
+  sealed_cases: 1000
+  pilot_sessions: 10
+  target_half_width_pp: 5
+  attrition_rate: 0.10
+  min_sd_pp: 15
