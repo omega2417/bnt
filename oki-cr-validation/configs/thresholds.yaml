@@ -1,0 +1,47 @@
+# Пороги успіху для експериментів V0–V6
+# Фіксуються до запуску і після отримання результатів НЕ змінюються.
+
+v0_regression:
+  tolerance: 1.0e-4
+  bz_count: 140
+  incidence_count: 212
+  metric_count: 519
+  projection_ddos_bz: 46
+  projection_phishing_bz: 39
+  res_equal_weights: 0.8371
+  res_expert_weights: 0.9035
+  phishing_mean: 0.901
+  phishing_min: 0.795
+  scale_discrepancies: 9
+  boundary_points_total: 30
+  water_threshold_time: 9.07
+  elasticity_buffer: 0.94
+  jaccard_ddos: 0.67
+
+v1_coverage:
+  min_coverage_fraction: 0.70
+  lattice_property_test_triples: 10000
+
+v2_metric:
+  monotonicity_threshold: 0.95
+  bootstrap_repeats: 1000
+  wilson_base_threshold: 12
+
+v3_trust:
+  min_f1_substitution: 0.70
+  min_f1_delay: 0.60
+  min_f1_loss: 0.60
+  max_false_alarm_rate: 0.10
+  absorption_ref: [0.52, 0.36, 0.29]
+
+v4_temporal:
+  max_mae_hours: 2.0
+  min_within_step_fraction: 0.60
+
+v5_sensitivity:
+  elasticity_buffer_ref: 0.94
+  uncertainty_buffer_fraction_ref: 0.84
+  monte_carlo_repeats: 10000
+
+v6_alternatives:
+  bootstrap_repeats: 1000

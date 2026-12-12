@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Якщо ви використовуєте це програмне забезпечення, будь ласка, зазначте його."
+title: "oki-cr-validation"
+version: "0.1.0"
+license: MIT
+type: software
+authors:
+  - name: "потребує уточнення"
+    affiliation: "потребує уточнення"

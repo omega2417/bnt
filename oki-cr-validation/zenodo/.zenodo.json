@@ -1,0 +1,21 @@
+{
+  "title": "oki-cr-validation: Валідація моделей оцінювання кіберстійкості ОКІ",
+  "description": "Відтворюваний програмний проєкт перевірки моделей М1–М4 розділу 2 дисертації на відкритих датасетах кіберінцидентів 2021–2026 рр.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "потребує уточнення",
+      "affiliation": "потребує уточнення"
+    }
+  ],
+  "keywords": [
+    "cyber resilience",
+    "critical infrastructure",
+    "validation",
+    "CREF",
+    "ATT&CK"
+  ],
+  "related_identifiers": [],
+  "notes": "DOI версії вноситься після публікації."
+}

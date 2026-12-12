@@ -1,0 +1,154 @@
+# Реєстр датасетів для валідації моделей М1–М4
+# URL, версія, ліцензія, очікуваний SHA-256
+
+B-01:
+  name: "MITRE ATT&CK STIX 2.1"
+  url: "https://github.com/mitre/cti/releases"
+  version: "v15.1"
+  license: "Apache-2.0"
+  sha256: "потребує уточнення"
+  notes: "Техніки ATT&CK у форматі STIX 2.1"
+
+B-02:
+  name: "CAPEC/CWE"
+  url: "https://capec.mitre.org/data/downloads.html"
+  version: "3.9"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+B-03:
+  name: "CVE/NVD"
+  url: "https://nvd.nist.gov/vuln/data-feeds"
+  version: "2.0"
+  license: "Public Domain"
+  sha256: "потребує уточнення"
+
+B-04:
+  name: "CISA KEV"
+  url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  version: "поточна"
+  license: "Public Domain"
+  sha256: "потребує уточнення"
+
+B-05:
+  name: "FIRST EPSS"
+  url: "https://www.first.org/epss/data_stats"
+  version: "v3"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+B-07:
+  name: "D3FEND"
+  url: "https://d3fend.mitre.org/"
+  version: "1.0"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+B-08:
+  name: "CREF Navigator"
+  url: "https://crefnavigator.mitre.org/"
+  version: "1.0"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+B-09:
+  name: "CTID Sightings"
+  url: "https://github.com/center-for-threat-informed-defense/sightings_ecosystem"
+  version: "1.0"
+  license: "Apache-2.0"
+  sha256: "потребує уточнення"
+
+D-01:
+  name: "GUIDE"
+  url: "потребує уточнення"
+  version: "2023"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+  notes: "Знеособлені операційні дані"
+
+D-03:
+  name: "UWF-ZeekData22"
+  url: "потребує уточнення"
+  version: "2022"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+  notes: "208 ГБ, потокова обробка"
+
+D-04:
+  name: "LSPR23"
+  url: "потребує уточнення"
+  version: "2023"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+D-06:
+  name: "CICIoT2023"
+  url: "https://www.unb.ca/cic/datasets/iotdataset-2023.html"
+  version: "2023"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+D-07:
+  name: "5G-NIDD"
+  url: "потребує уточнення"
+  version: "2023"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+D-08:
+  name: "BCCC-cPacket-Cloud-DDoS-2024"
+  url: "потребує уточнення"
+  version: "2024"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+D-11:
+  name: "HAI 21.03/22.04/23.05 та HAIEnd"
+  url: "https://github.com/icsdataset/hai"
+  version: "23.05"
+  license: "CC BY-SA 4.0"
+  sha256: "потребує уточнення"
+  notes: "Фізичний процес: котел, турбіна, водопідготовка"
+
+D-12:
+  name: "PhiUSIIL"
+  url: "потребує уточнення"
+  version: "2023"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+D-13:
+  name: "MeAJOR"
+  url: "потребує уточнення"
+  version: "2023"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+D-14:
+  name: "Phishing Email Curated"
+  url: "потребує уточнення"
+  version: "2023"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+D-15:
+  name: "EuRepoC"
+  url: "потребує уточнення"
+  version: "2024"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+
+D-02:
+  name: "AIT-LDSv2"
+  url: "потребує уточнення"
+  version: "v2"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"
+  notes: "130 ГБ, потокова обробка"
+
+D-05:
+  name: "CICAPT-IIoT2024"
+  url: "потребує уточнення"
+  version: "2024"
+  license: "потребує уточнення"
+  sha256: "потребує уточнення"

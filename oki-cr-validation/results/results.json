@@ -1,0 +1,447 @@
+{
+  "v0": {
+    "checks": [
+      {
+        "name": "total_bz",
+        "actual": 140,
+        "expected": 140,
+        "tolerance": 0.5,
+        "passed": true
+      },
+      {
+        "name": "N(P_DDoS)",
+        "actual": 46,
+        "expected": 46,
+        "tolerance": 0.5,
+        "passed": true
+      },
+      {
+        "name": "N(P_Ph)",
+        "actual": 39,
+        "expected": 39,
+        "tolerance": 0.5,
+        "passed": true
+      },
+      {
+        "name": "modularity",
+        "actual": 1,
+        "expected": 1,
+        "tolerance": 0.5,
+        "passed": true
+      },
+      {
+        "name": "t_hat_water",
+        "actual": 9.071428571428571,
+        "expected": 9.07,
+        "tolerance": 0.02,
+        "passed": true
+      },
+      {
+        "name": "elasticity_buffer",
+        "actual": 0.9448818907350769,
+        "expected": 0.94,
+        "tolerance": 0.05,
+        "passed": true
+      },
+      {
+        "name": "elasticity_tau_positive",
+        "actual": 1,
+        "expected": 1,
+        "tolerance": 0.5,
+        "passed": true
+      },
+      {
+        "name": "elasticity_c_positive",
+        "actual": 1,
+        "expected": 1,
+        "tolerance": 0.5,
+        "passed": true
+      }
+    ],
+    "passed": 8,
+    "failed": 0
+  },
+  "v1": {
+    "checks": [],
+    "coverage_by_tactic": {
+      "demo_ddos": {
+        "fraction": 1.0,
+        "covered": [
+          "AM",
+          "AR",
+          "CP",
+          "RD",
+          "SI"
+        ],
+        "uncovered": [],
+        "n_techniques": 5
+      },
+      "demo_phishing": {
+        "fraction": 1.0,
+        "covered": [
+          "AM",
+          "CA",
+          "DE",
+          "PR",
+          "SI"
+        ],
+        "uncovered": [],
+        "n_techniques": 5
+      },
+      "demo_ransomware": {
+        "fraction": 1.0,
+        "covered": [
+          "DP",
+          "DV",
+          "NP",
+          "RL",
+          "SG"
+        ],
+        "uncovered": [],
+        "n_techniques": 5
+      }
+    },
+    "gaps": [],
+    "overall_coverage": 1.0,
+    "lattice_test": {
+      "triples_tested": 10000,
+      "failures": 0,
+      "passed": true
+    }
+  },
+  "v2": {
+    "checks": [],
+    "degradation_curves": [
+      {
+        "bz_code": "BZ_0",
+        "curve": [
+          {
+            "degradation": 0.0,
+            "res": 0.7811925491708156
+          },
+          {
+            "degradation": 0.05,
+            "res": 0.7421329217122749
+          },
+          {
+            "degradation": 0.1,
+            "res": 0.7030732942537341
+          },
+          {
+            "degradation": 0.15,
+            "res": 0.6640136667951932
+          },
+          {
+            "degradation": 0.2,
+            "res": 0.6249540393366526
+          },
+          {
+            "degradation": 0.3,
+            "res": 0.5468347844195709
+          },
+          {
+            "degradation": 0.4,
+            "res": 0.4687155295024894
+          },
+          {
+            "degradation": 0.5,
+            "res": 0.3905962745854078
+          }
+        ],
+        "monotone": true
+      },
+      {
+        "bz_code": "BZ_1",
+        "curve": [
+          {
+            "degradation": 0.0,
+            "res": 0.7389441867818591
+          },
+          {
+            "degradation": 0.05,
+            "res": 0.7019969774427662
+          },
+          {
+            "degradation": 0.1,
+            "res": 0.6650497681036732
+          },
+          {
+            "degradation": 0.15,
+            "res": 0.6281025587645803
+          },
+          {
+            "degradation": 0.2,
+            "res": 0.5911553494254874
+          },
+          {
+            "degradation": 0.3,
+            "res": 0.5172609307473014
+          },
+          {
+            "degradation": 0.4,
+            "res": 0.4433665120691154
+          },
+          {
+            "degradation": 0.5,
+            "res": 0.36947209339092957
+          }
+        ],
+        "monotone": true
+      },
+      {
+        "bz_code": "BZ_2",
+        "curve": [
+          {
+            "degradation": 0.0,
+            "res": 0.7217101065143596
+          },
+          {
+            "degradation": 0.05,
+            "res": 0.6856246011886415
+          },
+          {
+            "degradation": 0.1,
+            "res": 0.6495390958629235
+          },
+          {
+            "degradation": 0.15,
+            "res": 0.6134535905372056
+          },
+          {
+            "degradation": 0.2,
+            "res": 0.5773680852114877
+          },
+          {
+            "degradation": 0.3,
+            "res": 0.5051970745600516
+          },
+          {
+            "degradation": 0.4,
+            "res": 0.43302606390861575
+          },
+          {
+            "degradation": 0.5,
+            "res": 0.3608550532571798
+          }
+        ],
+        "monotone": true
+      }
+    ],
+    "modularity_tests": {
+      "pairs": 100,
+      "modular": 100
+    },
+    "partition_test": true,
+    "scale_discrepancies": {
+      "count": 29,
+      "total": 50
+    },
+    "wilson_intervals": [
+      {
+        "n": 5,
+        "k": 4,
+        "interval": [
+          0.37553462976252533,
+          0.9637758913675698
+        ]
+      },
+      {
+        "n": 8,
+        "k": 5,
+        "interval": [
+          0.30574239460262737,
+          0.8631557141764026
+        ]
+      },
+      {
+        "n": 10,
+        "k": 7,
+        "interval": [
+          0.39677814746114537,
+          0.8922087325936989
+        ]
+      },
+      {
+        "n": 12,
+        "k": 6,
+        "interval": [
+          0.2537815976337061,
+          0.7462184023662939
+        ]
+      }
+    ]
+  },
+  "v3": {
+    "checks": [],
+    "trust_classification": {
+      "NORMAL": 948,
+      "DELAYED": 3,
+      "SUBSTITUTED": 0,
+      "LOST": 49
+    },
+    "automaton": {
+      "valid_transitions": 921,
+      "invalid_transitions": 78,
+      "state_distribution": {
+        "NORMAL": 175,
+        "DEGRADED": 779,
+        "DISRUPTED": 16,
+        "RECOVERY": 0,
+        "DEFERRED_CONSEQUENCES": 0,
+        "FAILED": 30
+      }
+    },
+    "causality": {
+      "passed": 1000,
+      "failed": 0,
+      "total": 1000
+    },
+    "transition_matrix": {
+      "NORMAL->NORMAL": 34,
+      "NORMAL->DEGRADED": 126,
+      "NORMAL->DISRUPTED": 6,
+      "NORMAL->FAILED": 9,
+      "DEGRADED->NORMAL": 134,
+      "DEGRADED->DEGRADED": 615,
+      "DEGRADED->DISRUPTED": 10,
+      "DEGRADED->FAILED": 19,
+      "DISRUPTED->NORMAL": 2,
+      "DISRUPTED->DEGRADED": 14,
+      "FAILED->NORMAL": 5,
+      "FAILED->DEGRADED": 23,
+      "FAILED->FAILED": 2
+    },
+    "absorption_probabilities": {
+      "NORMAL": 0.999999999999999,
+      "DEGRADED": 0.999999999999999,
+      "DISRUPTED": 0.999999999999999,
+      "RECOVERY": 0.0,
+      "DEFERRED_CONSEQUENCES": 0.0,
+      "FAILED": 1.0
+    },
+    "hash_chain": {
+      "intact": true,
+      "broken_at": -1
+    }
+  },
+  "v4": {
+    "checks": [],
+    "predictions": [
+      {
+        "case": "water_partial",
+        "t_analytical": 9.0714,
+        "t_discrete": 9.58,
+        "t_naive": 0.7143,
+        "mae_analytical": 0.5086,
+        "mae_naive": 8.8657,
+        "analytical_better": "True"
+      },
+      {
+        "case": "comms_full",
+        "t_analytical": 2.2,
+        "t_discrete": 2.83,
+        "t_naive": 1.25,
+        "mae_analytical": 0.63,
+        "mae_naive": 1.58,
+        "analytical_better": "True"
+      },
+      {
+        "case": "transport",
+        "t_analytical": 6.0,
+        "t_discrete": 6.84,
+        "t_naive": 1.3889,
+        "mae_analytical": 0.84,
+        "mae_naive": 5.4511,
+        "analytical_better": "True"
+      }
+    ],
+    "comparison": {
+      "mean_mae_analytical": 0.6595333333333334,
+      "mean_mae_naive": 5.298933333333333,
+      "analytical_wins": 3,
+      "total_cases": 3
+    }
+  },
+  "v5": {
+    "elasticities": {
+      "buffer": 0.9449,
+      "tau": 0.0551,
+      "c": 0.4049
+    },
+    "uncertainty_delta": {
+      "kappa": 0.0,
+      "tau": 0.0112,
+      "buffer": 0.57,
+      "c": 0.4188
+    },
+    "uncertainty_mc": {
+      "kappa": 0.0,
+      "tau": 0.0111,
+      "buffer": 0.5542,
+      "c": 0.4347
+    },
+    "comparison": {
+      "elasticity_buffer_ref": 0.94,
+      "elasticity_buffer_actual": 0.9449,
+      "uncertainty_buffer_ref": 0.84,
+      "uncertainty_buffer_delta": 0.57,
+      "uncertainty_buffer_mc": 0.5542
+    }
+  },
+  "v6": {
+    "degradation_sensitivity": [
+      {
+        "fraction": 0.0,
+        "res_overall": 0.725107345792583,
+        "weakest_link": 0.6748624323112272,
+        "simple_avg": 0.7229619521961306,
+        "weighted_no_scale": 0.725107345792583
+      },
+      {
+        "fraction": 0.1,
+        "res_overall": 0.7183587214694707,
+        "weakest_link": 0.6073761890801045,
+        "simple_avg": 0.7162263748528452,
+        "weighted_no_scale": 0.7183587214694707
+      },
+      {
+        "fraction": 0.2,
+        "res_overall": 0.7116100971463584,
+        "weakest_link": 0.5398899458489818,
+        "simple_avg": 0.7094907975095598,
+        "weighted_no_scale": 0.7116100971463584
+      },
+      {
+        "fraction": 0.3,
+        "res_overall": 0.7048614728232461,
+        "weakest_link": 0.47240370261785897,
+        "simple_avg": 0.7027552201662746,
+        "weighted_no_scale": 0.7048614728232461
+      },
+      {
+        "fraction": 0.5,
+        "res_overall": 0.6913642241770215,
+        "weakest_link": 0.3374312161556136,
+        "simple_avg": 0.6892840654797038,
+        "weighted_no_scale": 0.6913642241770215
+      }
+    ],
+    "rank_stability": {
+      "RES": {
+        "changes": 1000,
+        "total": 1000,
+        "stability": 0.0
+      },
+      "simple_avg": {
+        "changes": 1000,
+        "total": 1000,
+        "stability": 0.0
+      },
+      "weighted_no_scale": {
+        "changes": 999,
+        "total": 1000,
+        "stability": 0.0010000000000000009
+      }
+    }
+  }
+}

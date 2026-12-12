@@ -1,0 +1,33 @@
+{
+  "generated": "2026-12-12T10:09:10.254563",
+  "experiments": {
+    "v0": {
+      "script": "okicr.experiments.v0_regression",
+      "seed": 42
+    },
+    "v1": {
+      "script": "okicr.experiments.v1_coverage",
+      "seed": 42
+    },
+    "v2": {
+      "script": "okicr.experiments.v2_metric",
+      "seed": 42
+    },
+    "v3": {
+      "script": "okicr.experiments.v3_trust",
+      "seed": 42
+    },
+    "v4": {
+      "script": "okicr.experiments.v4_temporal",
+      "seed": 42
+    },
+    "v5": {
+      "script": "okicr.experiments.v5_sensitivity",
+      "seed": 42
+    },
+    "v6": {
+      "script": "okicr.experiments.v6_alternatives",
+      "seed": 42
+    }
+  }
+}

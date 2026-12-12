@@ -1,0 +1,23 @@
+technique_attack,technique_cref,source
+T1595,AM,CREF Navigator
+T1190,AR,CREF Navigator
+T1059,CP,CREF Navigator
+T1053,SI,CREF Navigator
+T1078,PR,CREF Navigator
+T1021,SG,CREF Navigator
+T1569,CA,CREF Navigator
+T1055,DP,CREF Navigator
+T1105,RD,CREF Navigator
+T1486,DV,CREF Navigator
+T1498,AR,CREF Navigator
+T1566,DE,CREF Navigator
+T1071,AM,CREF Navigator
+T1048,NP,CREF Navigator
+T1041,SG,CREF Navigator
+T1567,RL,CREF Navigator
+T1584,CP,CREF Navigator
+T1583,CP,CREF Navigator
+T1082,CA,D3FEND
+T1083,CA,D3FEND
+T1012,SI,D3FEND
+T1120,AM,D3FEND
