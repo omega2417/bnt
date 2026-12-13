@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: >-
+  Пороги окупності штучного інтелекту в закупівлях малих і середніх
+  підприємств — пакет відтворення розрахунків
+message: >-
+  Якщо ви використовуєте цей програмний код, будь ласка, посилайтеся
+  на нього відповідно до метаданих нижче.
+type: software
+authors:
+  - given-names: Kyrylo
+    family-names: Poplavskyi
+    email: k.poplavskiy@umsf.edu.ua
+    orcid: "https://orcid.org/0009-0008-5802-6162"
+    affiliation: >-
+      Університет митної справи та фінансів, м. Дніпро, Україна
+repository-code: "https://github.com/omega2417/bnt"
+url: "https://orcid.org/0009-0008-5802-6162"
+keywords:
+  - штучний інтелект
+  - закупівлі
+  - поріг окупності
+  - повна вартість володіння
+  - метод Монте-Карло
+  - вартість токенів
+  - мале та середнє підприємство
+  - artificial intelligence
+  - procurement
+  - break-even volume
+  - total cost of ownership
+  - Monte Carlo simulation
+  - token pricing
+  - small and medium-sized enterprises
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-13"
+preferred-citation:
+  type: article
+  authors:
+    - given-names: Kyrylo
+      family-names: Poplavskyi
+      orcid: "https://orcid.org/0009-0008-5802-6162"
+  title: >-
+    Пороги окупності штучного інтелекту в закупівлях малих і середніх
+    підприємств
+  year: 2026
