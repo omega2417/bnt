@@ -1,0 +1,351 @@
+{
+  "model_check": {
+    "Full TRU-OT": {
+      "states": 21,
+      "transitions": 35,
+      "distinct_edges": 34,
+      "violations": [],
+      "match": true
+    },
+    "Naive replacement": {
+      "states": 48,
+      "transitions": 72,
+      "distinct_edges": 72,
+      "violations": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "I7",
+        "I8"
+      ],
+      "match": true
+    },
+    "No append-only journal": {
+      "states": 22,
+      "transitions": 39,
+      "distinct_edges": 38,
+      "violations": [
+        "I7"
+      ],
+      "match": true
+    },
+    "No atomic switch": {
+      "states": 23,
+      "transitions": 36,
+      "distinct_edges": 35,
+      "violations": [
+        "I1",
+        "I2",
+        "I3",
+        "I8"
+      ],
+      "match": true
+    },
+    "No deferred memory commit": {
+      "states": 38,
+      "transitions": 66,
+      "distinct_edges": 64,
+      "violations": [
+        "I6"
+      ],
+      "match": true
+    },
+    "No emergency model": {
+      "states": 13,
+      "transitions": 21,
+      "distinct_edges": 20,
+      "violations": [
+        "I1",
+        "I2",
+        "I3",
+        "I5",
+        "I8"
+      ],
+      "match": true
+    },
+    "No immutable snapshot": {
+      "states": 19,
+      "transitions": 32,
+      "distinct_edges": 32,
+      "violations": [
+        "I5"
+      ],
+      "match": true
+    },
+    "No postdeployment monitor": {
+      "states": 22,
+      "transitions": 38,
+      "distinct_edges": 37,
+      "violations": [
+        "I2"
+      ],
+      "match": true
+    },
+    "No predeployment verification": {
+      "states": 55,
+      "transitions": 89,
+      "distinct_edges": 86,
+      "violations": [
+        "I2",
+        "I4",
+        "I6"
+      ],
+      "match": true
+    },
+    "No signature check": {
+      "states": 57,
+      "transitions": 99,
+      "distinct_edges": 94,
+      "violations": [
+        "I2",
+        "I3",
+        "I6"
+      ],
+      "match": true
+    },
+    "Staged, nontransactional": {
+      "states": 21,
+      "transitions": 33,
+      "distinct_edges": 33,
+      "violations": [
+        "I1",
+        "I2",
+        "I3",
+        "I5",
+        "I8"
+      ],
+      "match": true
+    }
+  },
+  "factorial": {
+    "total_configs": 256,
+    "all_hold_count": 1,
+    "monotone": true,
+    "minimal_sets": {
+      "I1": [
+        [
+          "atom",
+          "emg"
+        ]
+      ],
+      "I2": [
+        [
+          "sig",
+          "ver",
+          "atom",
+          "mon",
+          "emg"
+        ]
+      ],
+      "I3": [
+        [
+          "sig",
+          "atom",
+          "emg"
+        ]
+      ],
+      "I4": [
+        [
+          "ver"
+        ]
+      ],
+      "I5": [
+        [
+          "snap",
+          "emg"
+        ]
+      ],
+      "I6": [
+        [
+          "sig",
+          "ver",
+          "mem"
+        ]
+      ],
+      "I7": [
+        [
+          "jrn"
+        ]
+      ],
+      "I8": [
+        [
+          "atom",
+          "emg"
+        ]
+      ]
+    },
+    "shapley": {
+      "sig": {
+        "I1": 0.0,
+        "I2": 0.19999999999999998,
+        "I3": 0.3333333333333333,
+        "I4": 0.0,
+        "I5": 0.0,
+        "I6": 0.3333333333333333,
+        "I7": 0.0,
+        "I8": 0.0
+      },
+      "ver": {
+        "I1": 0.0,
+        "I2": 0.19999999999999998,
+        "I3": 0.0,
+        "I4": 1.0,
+        "I5": 0.0,
+        "I6": 0.3333333333333333,
+        "I7": 0.0,
+        "I8": 0.0
+      },
+      "snap": {
+        "I1": 0.0,
+        "I2": 0.0,
+        "I3": 0.0,
+        "I4": 0.0,
+        "I5": 0.5,
+        "I6": 0.0,
+        "I7": 0.0,
+        "I8": 0.0
+      },
+      "atom": {
+        "I1": 0.5,
+        "I2": 0.19999999999999998,
+        "I3": 0.3333333333333333,
+        "I4": 0.0,
+        "I5": 0.0,
+        "I6": 0.0,
+        "I7": 0.0,
+        "I8": 0.5
+      },
+      "mon": {
+        "I1": 0.0,
+        "I2": 0.19999999999999998,
+        "I3": 0.0,
+        "I4": 0.0,
+        "I5": 0.0,
+        "I6": 0.0,
+        "I7": 0.0,
+        "I8": 0.0
+      },
+      "emg": {
+        "I1": 0.5,
+        "I2": 0.19999999999999998,
+        "I3": 0.3333333333333333,
+        "I4": 0.0,
+        "I5": 0.5,
+        "I6": 0.0,
+        "I7": 0.0,
+        "I8": 0.5
+      },
+      "mem": {
+        "I1": 0.0,
+        "I2": 0.0,
+        "I3": 0.0,
+        "I4": 0.0,
+        "I5": 0.0,
+        "I6": 0.3333333333333333,
+        "I7": 0.0,
+        "I8": 0.0
+      },
+      "jrn": {
+        "I1": 0.0,
+        "I2": 0.0,
+        "I3": 0.0,
+        "I4": 0.0,
+        "I5": 0.0,
+        "I6": 0.0,
+        "I7": 1.0,
+        "I8": 0.0
+      }
+    },
+    "shapley_mean": {
+      "sig": 0.10833333333333332,
+      "ver": 0.19166666666666665,
+      "snap": 0.0625,
+      "atom": 0.19166666666666665,
+      "mon": 0.024999999999999998,
+      "emg": 0.25416666666666665,
+      "mem": 0.041666666666666664,
+      "jrn": 0.125
+    },
+    "time_s": 0.04
+  },
+  "relaxations": {
+    "R1": {
+      "states": 55,
+      "transitions": 93,
+      "violations": [
+        "I2",
+        "I6"
+      ]
+    },
+    "R2": {
+      "states": 43,
+      "transitions": 77,
+      "violations": [
+        "I2",
+        "I6"
+      ]
+    },
+    "R3": {
+      "states": 22,
+      "transitions": 39,
+      "violations": [
+        "I2"
+      ]
+    },
+    "R4": {
+      "states": 23,
+      "transitions": 38,
+      "violations": [
+        "I1",
+        "I2",
+        "I3",
+        "I5",
+        "I8"
+      ]
+    },
+    "R5": {
+      "states": 22,
+      "transitions": 38,
+      "violations": [
+        "I8"
+      ]
+    },
+    "R6": {
+      "states": 42,
+      "transitions": 74,
+      "violations": [
+        "I7"
+      ]
+    },
+    "R7": {
+      "states": 43,
+      "transitions": 77,
+      "violations": [
+        "I2",
+        "I3",
+        "I6"
+      ]
+    },
+    "R8": {
+      "states": 31,
+      "transitions": 52,
+      "violations": [
+        "I2",
+        "I3"
+      ]
+    }
+  },
+  "figures": [
+    "truot/output/fig1_model_check.png",
+    "truot/output/fig2_factorial_heatmap.png",
+    "truot/output/fig3_shapley_values.png",
+    "truot/output/fig4_relaxations.png",
+    "truot/output/fig5_minimal_sets.png",
+    "truot/output/fig6_state_diagram.png",
+    "truot/output/fig7_experiment_a.png",
+    "truot/output/fig8_experiment_b.png"
+  ]
+}
