@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truot"
+version = "0.1.0"
+description = "TRU-OT: Transactional Rollout and Update for Operational Technology"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "TRU-OT Research Team"},
+]
+keywords = [
+    "operational-technology",
+    "cybersecurity",
+    "formal-verification",
+    "model-checking",
+    "transactional-deployment",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+    "cryptography>=41.0",
+]
+
+[project.optional-dependencies]
+analysis = [
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "mypy>=1.5",
+]
+all = ["truot[analysis,dev]"]
+
+[project.scripts]
+truot = "truot.cli.main:main"
+
+[tool.setuptools]
+package-dir = {"truot" = "."}
+packages = [
+    "truot",
+    "truot.model",
+    "truot.prototype",
+    "truot.analysis",
+    "truot.cli",
+    "truot.tests",
+    "truot.tests.unit",
+    "truot.tests.integration",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+markers = [
+    "slow: marks tests that take more than 10 seconds",
+    "integration: marks integration tests requiring os.fork",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
