@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+title: >-
+  TRU-OT: Formal Verification of a Transactional Update Lifecycle
+  for Adaptive Cybersecurity Models in Operational Technology
+message: >-
+  If you use this software, please cite both the article and the software
+  itself.
+type: software
+authors:
+  - name: TRU-OT Research Team
+license: MIT
+repository-code: https://github.com/omega2417/bnt
+version: 0.1.0
+date-released: "2026-12-17"
+keywords:
+  - operational technology
+  - formal verification
+  - cybersecurity
+  - transactional updates
+  - finite transition system
+  - model checking
+  - invariant verification
+  - Shapley values
+  - fault injection
+  - Ed25519 signatures
+abstract: >-
+  Companion software for the formal verification of TRU-OT, a protocol
+  that governs safe version transitions of adaptive cybersecurity models in
+  operational technology environments. Includes a finite-state model checker
+  verifying 8 invariants across 11 configurations, 2^8 = 256 factorial
+  analysis with Shapley value attribution, 8 relaxed trust assumptions
+  (R1-R8), an executable Linux prototype with Ed25519 signatures and atomic
+  file operations, and two experiment suites totalling 6336 fault-injection
+  trials and random-process-kill resilience tests.
+preferred-citation:
+  type: article
+  title: >-
+    Formal Verification of a Transactional Update Lifecycle for Adaptive
+    Cybersecurity Models in Operational Technology
+  journal: Journal of Cybersecurity and Privacy
+  year: 2026
+  volume: 6
