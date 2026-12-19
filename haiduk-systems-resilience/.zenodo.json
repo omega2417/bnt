@@ -1,0 +1,35 @@
+{
+  "title": "Software S1: How Partner Authority and Feedback Delay Shape Incident Decisions in Cross-Border Digital Services",
+  "description": "Reproducible companion code for the article submitted to Systems (MDPI). One command regenerates every number quoted from the public-data replay (Tables 5\u20138, Figures 1\u20137) and runs unit tests that compare the regenerated outputs with the values printed in the manuscript. The Jupyter notebook walks through every analysis step with inline commentary.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Haiduk, Oleh",
+      "affiliation": "State University of Trade and Economics, Kyiv, Ukraine",
+      "orcid": "0000-0000-0000-0000"
+    }
+  ],
+  "keywords": [
+    "socio-technical systems",
+    "cross-border digital services",
+    "cyber resilience",
+    "incident communication",
+    "feedback delay",
+    "multi-scenario decision analysis",
+    "resilience contract",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/omega2417/bnt",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "license": {
+    "id": "MIT"
+  },
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open"
+}

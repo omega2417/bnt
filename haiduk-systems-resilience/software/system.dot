@@ -1,0 +1,26 @@
+digraph service {
+  graph [rankdir=TB,bgcolor="white",pad=.2,nodesep=.28,ranksep=.4,fontname="DejaVu Sans",fontsize=12];
+  node [shape=box,style="rounded,filled",fillcolor="#f5f8fa",color="#647987",fontname="DejaVu Sans",fontsize=11,margin=".16,.10"];
+  edge [fontname="DejaVu Sans",fontsize=9,color="#486474",arrowsize=.7];
+  provider [label="Provider bulletin\nExternal publication time"];
+  local [label="Local workload signal"];
+  {rank=same;provider;local}
+  subgraph cluster_A {
+    label="Organization A · sender";labeljust="r";style="rounded";color="#8da4b2";
+    check [label="Verify authority, channel and test\nEvaluate the remaining time"];
+    send [label="Dispatch approved notice\nStart acknowledgement timer",fillcolor="#e0eef4"];
+    review [label="Coordinator reviews\noutstanding notice"];
+    {rank=same;send;review}
+    check -> send [label="eligible"];
+    check -> review [label="no feasible procedure"];
+    send -> review [label="timeout"];
+  }
+  subgraph cluster_B {
+    label="Organization B · recipient";labeljust="r";style="rounded";color="#8da4b2";
+    ack [label="Register notice ID and version\nRecipient deadline ends here",fillcolor="#ddf1ea"];
+  }
+  close [label="A receives matching confirmation\nClose notification task",fillcolor="#e0eef4"];
+  provider -> check; local -> check;send -> ack [label="h · delivery and registration"];
+  ack -> close [label="g · return of evidence"];
+  review -> check [label="new evidence",constraint=false];
+}

@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: >-
+  Software S1 for "How Partner Authority and Feedback Delay
+  Shape Incident Decisions in Cross-Border Digital Services"
+message: >-
+  If you use this software, please cite both the article and
+  this archive using the metadata from this file.
+type: software
+authors:
+  - family-names: Haiduk
+    given-names: Oleh
+    affiliation: State University of Trade and Economics, Kyiv, Ukraine
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/omega2417/bnt"
+url: "https://doi.org/10.5281/zenodo.XXXXXXX"
+abstract: >-
+  Reproducible companion code for the article submitted to
+  Systems (MDPI). One command regenerates every number quoted
+  from the public-data replay, Tables 5-8 and Figures 1-7,
+  then runs the unit tests that compare the regenerated outputs
+  with the values printed in the manuscript.
+keywords:
+  - socio-technical systems
+  - cross-border digital services
+  - cyber resilience
+  - incident communication
+  - feedback delay
+  - multi-scenario decision analysis
+  - resilience contract
+  - reproducibility
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-19"
+preferred-citation:
+  type: article
+  title: >-
+    How Partner Authority and Feedback Delay Shape Incident
+    Decisions in Cross-Border Digital Services
+  authors:
+    - family-names: Haiduk
+      given-names: Oleh
+  journal: Systems
+  publisher:
+    name: MDPI
+  year: 2026

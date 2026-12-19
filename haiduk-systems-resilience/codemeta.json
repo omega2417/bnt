@@ -1,0 +1,42 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "haiduk-systems-resilience",
+  "description": "Reproducible companion code for 'How Partner Authority and Feedback Delay Shape Incident Decisions in Cross-Border Digital Services' (Systems, MDPI).",
+  "version": "1.0.0",
+  "dateCreated": "2026-12-19",
+  "datePublished": "2026-12-19",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/omega2417/bnt",
+  "programmingLanguage": {
+    "@type": "ComputerLanguage",
+    "name": "Python",
+    "version": "3.13"
+  },
+  "runtimePlatform": "Python 3.11+",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Oleh",
+      "familyName": "Haiduk",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "State University of Trade and Economics, Kyiv, Ukraine"
+      }
+    }
+  ],
+  "softwareRequirements": [
+    "Python >= 3.11",
+    "matplotlib >= 3.8",
+    "numpy >= 1.26"
+  ],
+  "keywords": [
+    "socio-technical systems",
+    "cross-border digital services",
+    "cyber resilience",
+    "incident communication",
+    "feedback delay",
+    "multi-scenario decision analysis",
+    "resilience contract"
+  ]
+}
