@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Advisor for judicial review of automated decisions in public registers"
+version: 0.2.0
+date-released: "2026-12-24"
+license: MIT
+authors:
+  - family-names: Pravdyvets
+    given-names: Oleksandr
+    orcid: "https://orcid.org/0000-0001-5242-9683"
+    affiliation: 'University of Economics and Law "KROK"'
+  - family-names: Liskovskyi
+    given-names: Ihor
+    orcid: "https://orcid.org/0009-0006-4270-3718"
+    affiliation: Kyiv University of Aviation and Information Technologies
+  - family-names: Litvinov
+    given-names: Maksym
+    orcid: "https://orcid.org/0000-0001-6093-1366"
+    affiliation: Kyiv University of Aviation and Information Technologies
+keywords: [administrative discretion, automated decision-making, public registers, algorithmic accountability, traceability, judicial review, Ukraine]

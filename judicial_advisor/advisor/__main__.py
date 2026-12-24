@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from . import report, validation, web
-from .engine import STATUS_UK, InputError, assess
+from .engine import CRITERIA, STATUS_UK, InputError, assess, normalise
 
 
 def read(path):
@@ -37,6 +37,8 @@ def main():
     g = sub.add_parser("agreement", help="узгодженість двох кодувальників")
     g.add_argument("first")
     g.add_argument("second")
+    f = sub.add_parser("form", help="створити порожню форму для кодування справи")
+    f.add_argument("file")
     args = ap.parse_args()
     try:
         if args.cmd == "assess":
@@ -52,10 +54,19 @@ def main():
             print(f"Звіт: {out / 'validation_report.md'}")
         elif args.cmd == "serve":
             web.serve(args.port)
+        elif args.cmd == "form":
+            blank = {"title": "", "facts": {k: {"question": c["question"], "value": "unknown",
+                                                "source": ""} for k, c in CRITERIA.items()}}
+            with open(args.file, "x", encoding="utf-8") as out:  # наявний файл не перезаписуємо
+                json.dump(blank, out, ensure_ascii=False, indent=2)
+            print(f"Форму створено: {args.file}")
         else:
-            answers = [{k: f["value"] for k, f in read(p)["facts"].items()}
-                       for p in (args.first, args.second)]
-            print(f"Каппа Коена: {validation.kappa(*answers):.2f}")
+            a, b = ({k: x["value"] for k, x in normalise(read(p)["facts"]).items()}
+                    for p in (args.first, args.second))
+            differ = [k for k in CRITERIA if a[k] != b[k]]
+            print(f"Збіг: {len(a) - len(differ)} з {len(a)}. Каппа Коена: {validation.kappa(a, b):.2f}")
+            for k in differ:
+                print(f"[{k}] {a[k]} / {b[k]}: {CRITERIA[k]['question']}")
     except (InputError, OSError, KeyError, ValueError) as exc:
         sys.exit(f"Помилка: {exc}")
 

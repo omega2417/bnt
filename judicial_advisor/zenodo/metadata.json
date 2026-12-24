@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "upload_type": "software",
+    "title": "Advisor for judicial review of automated decisions in public registers",
+    "version": "0.2.0",
+    "publication_date": "2026-12-24",
+    "creators": [
+      {"name": "Pravdyvets, Oleksandr", "affiliation": "University of Economics and Law \"KROK\"", "orcid": "0000-0001-5242-9683"},
+      {"name": "Liskovskyi, Ihor", "affiliation": "Kyiv University of Aviation and Information Technologies", "orcid": "0009-0006-4270-3718"},
+      {"name": "Litvinov, Maksym", "affiliation": "Kyiv University of Aviation and Information Technologies", "orcid": "0000-0001-6093-1366"}
+    ],
+    "description": "<p>Research prototype that helps a judge or court assistant check whether every relevant question has been asked about a digital rule that automatically changed a person's legal status. It implements six areas of oversight, three linked records, an algorithm record and a conformity test. It does not suggest an outcome, does not weigh evidence and contains no AI.</p><p>The package includes the source code (Python, no dependencies), tests, nine coded cases, a comparison with international practice and a validation report in Ukrainian.</p><p><strong>Limitations:</strong> the cases were coded by the developer with knowledge of their outcomes; the linked-records experiment is a simulation; most international sources were checked only through search excerpts; no judges took part. The code, case coding and report were prepared with Claude (Anthropic).</p>",
+    "access_right": "open",
+    "license": "mit",
+    "language": "ukr",
+    "keywords": ["administrative discretion", "automated decision-making", "public registers", "algorithmic accountability", "traceability", "judicial review", "Ukraine"]
+  }
+}
