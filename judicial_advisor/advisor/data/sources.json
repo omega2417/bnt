@@ -1,0 +1,29 @@
+{
+  "levels": {
+    "manuscript": "За текстом рукопису авторів",
+    "search": "Підтверджено уривками результатів вебпошуку 24.12.2026; повний текст не відкривали",
+    "unverified": "За загальними знаннями розробника; у цій роботі не підтверджено"
+  },
+  "sources": {
+    "MS": {"level": "manuscript", "title": "Рукопис «Manuscript_2026-12-24» (Pravdyvets, Liskovskyi, Litvinov)", "url": ""},
+    "UA-6AAS": {"level": "manuscript", "title": "Шостий апеляційний адміністративний суд, 16.09.2026, справа № 320/31215/25 (касаційний перегляд триває)", "url": "https://reyestr.court.gov.ua/Review/139954225"},
+    "UA-ETHICS": {"level": "search", "title": "Кодекс суддівської етики, ст. 16", "url": "https://constitutionalist.com.ua/komentar-do-statti-16-vykorystannia-suddeiu-tekhnolohij-shi-kodeksu-suddivskoi-etyky/"},
+    "UA-PDP": {"level": "manuscript", "title": "Закон України «Про захист персональних даних», ст. 8", "url": "https://zakon.rada.gov.ua/laws/show/2297-17"},
+    "BRIDGES": {"level": "search", "title": "R (Bridges) v South Wales Police [2020] EWCA Civ 1058", "url": "https://www.judiciary.uk/wp-content/uploads/2020/08/R-Bridges-v-CC-South-Wales-ors-Judgment-1.pdf"},
+    "SYRI": {"level": "search", "title": "Rechtbank Den Haag, 05.02.2020, SyRI", "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-den-haag/nieuws/syri-legislation-in-breach-of-european-convention-on-human-rights"},
+    "ROBODEBT": {"level": "search", "title": "Royal Commission into the Robodebt Scheme, Report (2023)", "url": "https://robodebt.royalcommission.gov.au/publications/report"},
+    "LOOMIS": {"level": "search", "title": "State v. Loomis, 2016 WI 68", "url": "https://law.justia.com/cases/wisconsin/supreme-court/2016/2015ap000157-cr.html"},
+    "CDS8472": {"level": "search", "title": "Consiglio di Stato, VI, 13.12.2019, n. 8472", "url": "https://www.eius.it/giurisprudenza/2019/760"},
+    "CC765": {"level": "search", "title": "Conseil constitutionnel, 12.06.2018, n° 2018-765 DC", "url": "https://www.conseil-constitutionnel.fr/decision/2018/2018765DC.htm"},
+    "C634": {"level": "search", "title": "Суд ЄС, C-634/21 SCHUFA, 07.12.2023", "url": "https://curia.europa.eu/jcms/jcms/p1_4213242/en"},
+    "C203": {"level": "search", "title": "Суд ЄС, C-203/22 Dun & Bradstreet Austria, 27.02.2025", "url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022en.pdf"},
+    "AIA-III8": {"level": "search", "title": "AI Act, додаток III п. 8(a), преамбула 61", "url": "https://ai-act-service-desk.ec.europa.eu/en/administration-justice-and-democratic-processes"},
+    "AIA-DATE": {"level": "search", "title": "Regulation (EU) 2026/1744: перенесення вимог для систем додатка III на 02.12.2027", "url": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/"},
+    "AIA-12": {"level": "manuscript", "title": "AI Act, ст. 12 (журналювання)", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"},
+    "AIA-REST": {"level": "unverified", "title": "AI Act, ст. 9, 10, 14, 27, 86", "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"},
+    "GDPR22": {"level": "search", "title": "GDPR, ст. 22 у тлумаченні C-634/21 і C-203/22", "url": "https://iapp.org/news/a/key-takeaways-from-the-cjeus-recent-automated-decision-making-rulings"},
+    "GDPR35": {"level": "unverified", "title": "GDPR, ст. 35 (оцінка впливу)", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"},
+    "CA-DADM": {"level": "search", "title": "Canada, Directive on Automated Decision-Making, додаток C", "url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"},
+    "CEPEJ": {"level": "search", "title": "CEPEJ, European Ethical Charter (2018)", "url": "https://www.coe.int/en/web/cepej/cepej-european-ethical-charter-on-the-use-of-artificial-intelligence-ai-in-judicial-systems-and-their-environment"}
+  }
+}

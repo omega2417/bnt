@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Радник судді: контроль автоматизованих рішень</title>
+<style>
+:root{--ink:#1b2733;--mute:#5a6875;--line:#cfd7df;--bg:#f5f7f9;--panel:#fff;--accent:#2f4d6b;--bad:#a3271f;--warn:#8a5a00;--ok:#276b45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:20px 24px}
+h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:var(--mute);max-width:80ch}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;max-width:1300px;margin:0 auto;padding:24px}
+h2{font-size:17px;margin:24px 0 4px}h2:first-child{margin-top:0}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;margin:8px 0}
+.q label{display:block;margin-bottom:8px}.row{display:flex;gap:8px;flex-wrap:wrap}
+select,input,button{font:inherit;padding:7px 9px;border:1px solid #8b99a6;border-radius:5px;background:#fff;color:inherit}
+.row input{flex:1;min-width:180px}#title{width:100%}
+button{cursor:pointer}button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+:focus-visible{outline:3px solid #7fa8d1;outline-offset:1px}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+aside h2{margin-top:18px}.signal{font-size:19px;font-weight:650}aside ul{padding-left:20px;margin:6px 0}li{margin:7px 0}
+.defect,.critical_defects{color:var(--bad)}.warning,.conflict,.defects,.evidence_gaps{color:var(--warn)}.no_issues{color:var(--ok)}
+small{color:var(--mute);display:block;overflow-wrap:anywhere}
+.tools{margin:14px 0;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr);padding:16px}aside{position:static;max-height:none}}
+@media print{#form,.tools{display:none}main{display:block}aside{border:0;max-height:none}}
+</style></head><body>
+<header><h1>Радник судді: контроль автоматизованих рішень</h1>
+<p>Допомагає перевірити, чи всі питання про цифрове правило з'ясовано. Не оцінює доказів і не пропонує рішення у справі.</p></header>
+<main><form id="form"><label for="title">Назва справи (без персональних даних)</label><input id="title">
+<div class="tools"><button class="main">Перевірити</button><button type="button" id="save">Зберегти у файл</button>
+<button type="button" id="open">Відкрити файл</button><input type="file" id="file" accept=".json" hidden></div><div id="areas"></div></form>
+<aside id="out" aria-live="polite"><p>Дайте відповіді та вкажіть джерело, наприклад аркуш справи. Відповідь без джерела вважається прогалиною в доказах.</p></aside></main>
+<script>
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const V={unknown:'Невідомо',yes:'Так',no:'Ні',partial:'Частково',disputed:'Спірно'};let cat;
+const msg=t=>$('#out').replaceChildren(el('p','defect',t));
+function collect(){const facts={};for(const c of cat.criteria)facts[c.id]={value:$('#v-'+c.id).value,source:$('#s-'+c.id).value};return{title:$('#title').value,facts}}
+function fill(d){if(!d||typeof d.facts!=='object'||!d.facts)throw Error('У файлі немає поля facts');$('#title').value=d.title||'';
+ for(const c of cat.criteria){const f=d.facts[c.id]||{};$('#v-'+c.id).value=f.value in V?f.value:'unknown';$('#s-'+c.id).value=f.source||''}}
+function list(o,h,items){if(!items.length)return;o.append(el('h2','',h));const u=el('ul');items.forEach(([t,s,c])=>{const l=el('li','');l.append(el('span',c,t));if(s)l.append(el('small','',s));u.append(l)});o.append(u)}
+function show(r){const o=$('#out');o.replaceChildren();if(r.title)o.append(el('small','',r.title));o.append(el('p','signal '+r.signal,r.signal_text));
+ list(o,'Виявлено',r.findings.filter(f=>['defect','warning','conflict'].includes(f.status)).map(f=>[`${f.id}. ${f.question} ${cat.status[f.status]}${f.status=='defect'&&f.severity=='critical'?' (критична)':''}`,f.why,f.status]));
+ list(o,'Що випливає з поєднання відповідей',r.derived.map(d=>[d.text,'На підставі: '+d.based_on.join(', ')]));
+ list(o,"Що ще з'ясувати",r.next_questions.map(q=>[`${q.id}. ${q.question}`,'Докази: '+q.evidence_needed]));
+ o.append(el('h2','','Межі'),el('p','',r.boundary),el('small','',`Версія ${r.trace.engine_version}, критерії ${r.trace.criteria_sha256.slice(0,12)}, дані ${r.trace.input_sha256.slice(0,12)}`));
+ const b=el('button','','Друкувати');b.type='button';b.onclick=()=>print();const t=el('div','tools');t.append(b);o.append(t);o.scrollTop=0}
+$('#form').onsubmit=async e=>{e.preventDefault();try{const r=await fetch('/api/assess',{method:'POST',body:JSON.stringify(collect())}),j=await r.json();r.ok?show(j):msg(j.error)}catch{msg('Радник не відповідає. Перевірте, чи запущено програму.')}};
+$('#save').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(collect(),null,2)],{type:'application/json'}));a.download='sprava.json';a.click()};
+$('#open').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{try{fill(JSON.parse(await e.target.files[0].text()));$('#form').requestSubmit()}catch(x){msg('Не вдалося прочитати файл: '+x.message)}e.target.value=''};
+fetch('/api/criteria').then(r=>r.json()).then(c=>{cat=c;for(const[a,name]of Object.entries(c.areas)){$('#areas').append(el('h2','',a=='0'||a=='7'?name:`${a}. ${name}`));
+ for(const q of c.criteria.filter(x=>x.area==a)){const d=el('div','q'),l=el('label','',`${q.id}. ${q.question}`);l.htmlFor='v-'+q.id;const s=el('select');s.id='v-'+q.id;for(const k in V){const p=el('option','',V[k]);p.value=k;s.append(p)}
+ const i=el('input');i.id='s-'+q.id;i.placeholder='Джерело: аркуш справи, норма';i.setAttribute('aria-label','Джерело для '+q.id);const r=el('div','row');r.append(s,i);d.append(l,r);$('#areas').append(d)}}});
+</script></body></html>
