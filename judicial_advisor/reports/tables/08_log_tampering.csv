@@ -1,0 +1,5 @@
+﻿Interference,Attempts,Detected without external hash,Detected with external hash
+Entry altered,60,60,60
+Entry removed from the middle,59,59,59
+Last entry cut off,1,0,1
+Whole log rewritten by an administrator,60,0,60

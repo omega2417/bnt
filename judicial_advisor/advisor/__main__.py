@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import report, validation, web
+from . import report, tables, validation, web
 from .engine import CRITERIA, STATUS_UK, InputError, assess, normalise
 
 
@@ -32,6 +32,7 @@ def main():
     a.add_argument("--json", action="store_true")
     v = sub.add_parser("validate", help="запустити валідацію і записати звіт")
     v.add_argument("--out", default="reports")
+    v.add_argument("--figures", action="store_true", help="також побудувати рисунки")
     s = sub.add_parser("serve", help="запустити вебінтерфейс")
     s.add_argument("--port", type=int, default=8000)
     g = sub.add_parser("agreement", help="узгодженість двох кодувальників")
@@ -51,7 +52,15 @@ def main():
             (out / "validation.json").write_text(
                 json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             (out / "validation_report.md").write_text(report.markdown(results), encoding="utf-8")
-            print(f"Звіт: {out / 'validation_report.md'}")
+            tables.write(results, out / "tables")
+            print(f"Звіт: {out / 'validation_report.md'}, таблиці: {out / 'tables'}")
+            if args.figures:
+                try:
+                    from . import figures
+                except ImportError:
+                    sys.exit("Для рисунків потрібен matplotlib: pip install -r requirements-demo.txt")
+                figures.write(results, out / "figures")
+                print(f"Рисунки: {out / 'figures'}")
         elif args.cmd == "serve":
             web.serve(args.port)
         elif args.cmd == "form":

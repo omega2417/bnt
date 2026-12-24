@@ -1,0 +1,10 @@
+﻿Case,Outcome,Note,Advisor signal,Grounds raised,Grounds total,Consistent
+Ukraine: automatic military registration (2026),Found unlawful or non-compliant,Judgment under cassation review as of 24 December 2026,Signs of critical defects,5,5,yes
+Australia: Robodebt (2023),Found unlawful or non-compliant,"Finding of a royal commission, not a court",Signs of critical defects,4,4,yes
+Netherlands: SyRI (2020),Found unlawful or non-compliant,Legislation found incompatible with Article 8 ECHR,Signs of critical defects,5,5,yes
+United Kingdom: Bridges (2020),Found unlawful or non-compliant,Appeal allowed on three of five grounds,Signs of critical defects,3,3,yes
+Italy: Council of State 8472/2019,Found unlawful or non-compliant,First-instance ruling for the teachers upheld on different reasoning,Signs of critical defects,3,3,yes
+United States: State v. Loomis (2016),Allowed with conditions,Risk score allowed with limits and written warnings,"Signs of defects, none critical",3,3,yes
+France: decision 2018-765 DC (2018),Allowed with conditions,Abstract review: the law is constitutional given its safeguards,"No defects found, evidence insufficient",0,0,yes
+EU: C-634/21 SCHUFA (2023),Interpretation of a norm,A score is an automated decision if it plays a determining role,"No defects found, evidence insufficient",0,0,n/a
+EU: C-203/22 Dun & Bradstreet (2025),Interpretation of a norm,Right to an explanation of the procedure and principles applied,"Signs of defects, none critical",1,1,n/a

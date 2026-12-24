@@ -1,0 +1,21 @@
+﻿Criterion,Name,UA,AU,NL,UK,IT,US,FR,EU1,EU2
+L1,Legal power,Sign of defect,Evidence gap,No sign of defect,No sign of defect,Evidence gap,Evidence gap,No sign of defect,Evidence gap,Evidence gap
+L2,Consistency with statute,Sign of defect,Sign of defect,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+L3,Bounded discretion,Evidence gap,Evidence gap,Evidence gap,Sign of defect,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+C1,Known authorship,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+C2,Declared interests,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+D1,"Fact proven, not assumed",Sign of defect,Sign of defect,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+D2,Source priority,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+S1,Legal filter,Sign of defect,Evidence gap,Evidence gap,Evidence gap,Sign of defect,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+S2,Tested before release,Evidence gap,Evidence gap,Sign of defect,Evidence gap,Evidence gap,Sign of defect,Evidence gap,Evidence gap,Evidence gap
+S3,Known rule version,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,No sign of defect,Evidence gap,Evidence gap
+T1,Separated roles,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+T2,Protected audit trail,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+R1,Notice,Sign of defect,Evidence gap,Sign of defect,Evidence gap,Evidence gap,No sign of defect,No sign of defect,Evidence gap,Evidence gap
+R2,Reasons and logic,Partly met,Evidence gap,Sign of defect,Evidence gap,Sign of defect,Sign of defect,No sign of defect,Evidence gap,Sign of defect
+R3,Human able to change result,Evidence gap,Sign of defect,Evidence gap,Evidence gap,Evidence gap,No sign of defect,No sign of defect,Evidence gap,Evidence gap
+R4,Effective challenge,Evidence gap,Sign of defect,Evidence gap,Evidence gap,Evidence gap,Partly met,No sign of defect,Evidence gap,Evidence gap
+R5,Repair of all results,Sign of defect,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+P1,Proportionality,Evidence gap,Evidence gap,Sign of defect,No sign of defect,Evidence gap,Evidence gap,Evidence gap,Evidence gap,Evidence gap
+P2,Non-discrimination,Evidence gap,Evidence gap,Sign of defect,Sign of defect,Sign of defect,Partly met,Evidence gap,Evidence gap,Evidence gap
+P3,Data protection impact,Evidence gap,Evidence gap,Evidence gap,Sign of defect,Evidence gap,Evidence gap,No sign of defect,Evidence gap,Evidence gap

@@ -1,0 +1,15 @@
+﻿Criterion,Name,Cases relying on it,Covered by the manuscript framework
+P2,Non-discrimination,4,no
+R2,Reasons and logic,4,yes
+D1,"Fact proven, not assumed",2,yes
+L2,Consistency with statute,2,yes
+S1,Legal filter,2,yes
+S2,Tested before release,2,yes
+L1,Legal power,1,yes
+L3,Bounded discretion,1,yes
+P1,Proportionality,1,no
+P3,Data protection impact,1,no
+R1,Notice,1,yes
+R3,Human able to change result,1,yes
+R4,Effective challenge,1,yes
+R5,Repair of all results,1,yes

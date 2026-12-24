@@ -23,6 +23,16 @@ python3 -m unittest                                    # тести
 
 Дані справи обробляються лише на цьому комп'ютері і не зберігаються, доки користувач сам не збереже файл.
 
+## Демонстрація англійською
+
+Ноутбук `notebooks/demo.ipynb` уже виконано, тож результати видно без запуску. Копія для браузера: `notebooks/demo.html`.
+
+```bash
+pip install -r requirements-demo.txt
+jupyter lab notebooks/demo.ipynb
+python3 -m advisor validate --figures                  # перебудувати таблиці й рисунки
+```
+
 ## Складові
 
 | Файл | Призначення |
@@ -36,6 +46,7 @@ python3 -m unittest                                    # тести
 | `advisor/data/cases.json` | 9 справ: Україна та міжнародна практика |
 | `advisor/data/practice.json`, `sources.json` | порівняння вимог і рівень перевірки джерел |
 | `reports/` | звіт (Markdown і Word) та числові результати |
+| `reports/tables/`, `reports/figures/` | 9 таблиць CSV і 6 рисунків PNG та SVG англійською |
 | `docs/coding_protocol.md` | протокол незалежного кодування справ |
 | `CITATION.cff`, `zenodo/metadata.json` | дані для цитування і публікації |
 

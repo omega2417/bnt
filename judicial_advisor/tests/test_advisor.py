@@ -1,5 +1,6 @@
 import json
 import re
+import tempfile
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
@@ -8,7 +9,7 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
 
 from advisor import conformity as cf
-from advisor import experiment, report, validation
+from advisor import experiment, report, tables, validation
 from advisor.engine import CRITERIA, InputError, assess, load
 from advisor.ledger import Ledger, affected, trace
 from advisor.web import Handler
@@ -125,6 +126,25 @@ class Validation(unittest.TestCase):
     def test_committed_report_is_current(self):
         path = Path(__file__).parents[1] / "reports" / "validation_report.md"
         self.assertEqual(path.read_text(encoding="utf-8"), report.markdown(validation.run_all()))
+
+    def test_english_translation_is_complete(self):
+        en = load("en")
+        self.assertEqual(set(en["criteria"]), set(CRITERIA))
+        self.assertEqual(set(en["mutants"]), set(cf.MUTANTS))
+        self.assertEqual(set(en["scenarios"]), {s["name"] for s in cf.SCENARIOS})
+        built = tables.build(validation.run_all())
+        self.assertEqual(len(built), 9)
+        for name, (header, rows) in built.items():
+            self.assertTrue(rows, name)
+            self.assertTrue(all(len(r) == len(header) for r in rows), name)
+            self.assertIsNone(re.search("[а-яіїєґ]", str((header, rows)), re.I), name)
+
+    def test_committed_tables_are_current(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tables.write(validation.run_all(), tmp)
+            committed = Path(__file__).parents[1] / "reports" / "tables"
+            for f in Path(tmp).iterdir():
+                self.assertEqual(f.read_bytes(), (committed / f.name).read_bytes(), f.name)
 
 
 class Web(unittest.TestCase):

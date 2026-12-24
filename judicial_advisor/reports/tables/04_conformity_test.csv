@@ -1,0 +1,4 @@
+﻿Scenario set,Broken versions caught,Broken versions total,Missed
+Typical only,2,13,No legal filter (as described in the case); Registers excluded persons; Sends excluded persons to a human instead of stopping; Conflicting data: registers; Conflicting data: silently skips; Archive not checked: registers; Archive not checked: silently skips; Lower age limit 24; Lower age limit 26; Upper age limit 59; Upper age limit 61
+Typical and boundary,6,13,No legal filter (as described in the case); Registers excluded persons; Sends excluded persons to a human instead of stopping; Conflicting data: registers; Conflicting data: silently skips; Archive not checked: registers; Archive not checked: silently skips
+"All, including exceptional",13,13,none
